@@ -13,10 +13,10 @@ namespace JINGA_DIANA_LAB2.Data
             : base(options)
         {
         }
-
         public DbSet<JINGA_DIANA_LAB2.Models.Book> Book { get; set; } = default!;
         public DbSet<JINGA_DIANA_LAB2.Models.Publisher> Publisher { get; set; } = default!;
         public DbSet<JINGA_DIANA_LAB2.Models.Author> Author { get; set; } = default!;
+        public DbSet<JINGA_DIANA_LAB2.Models.Category> Category { get; set; } = default!;
 
     }
 }

@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using JINGA_DIANA_LAB2.Data;
+using JINGA_DIANA_LAB2.Models;
+
+namespace JINGA_DIANA_LAB2.Pages.Members
+{
+    public class IndexModel : PageModel
+    {
+        private readonly JINGA_DIANA_LAB2.Data.JINGA_DIANA_LAB2Context _context;
+
+        public IndexModel(JINGA_DIANA_LAB2.Data.JINGA_DIANA_LAB2Context context)
+        {
+            _context = context;
+        }
+
+        public IList<Member> Member { get;set; } = default!;
+
+        public async Task OnGetAsync()
+        {
+            Member = await _context.Member.ToListAsync();
+        }
+    }
+}
